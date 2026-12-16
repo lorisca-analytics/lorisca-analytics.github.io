@@ -7,20 +7,7 @@
     "label": "Lorisca ↗",
     "href": "https://lori-sca.github.io"
   },
-  "heroCtas": [
-    {
-      "label": "The org on GitHub",
-      "href": "",
-      "orgGithub": true,
-      "newTab": true
-    },
-    {
-      "label": "Back to main site",
-      "href": "https://lori-sca.github.io",
-      "orgGithub": false,
-      "newTab": false
-    }
-  ],
+  "heroCtas": [],
   "nowCard": {
     "title": "What lives here",
     "rows": [

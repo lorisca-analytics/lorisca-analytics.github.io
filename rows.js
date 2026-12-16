@@ -94,13 +94,13 @@
   }
 
   /* ---------- deep dive charts (optional `chart` on a project) ---------- */
-  /* a real screen of the work on the card face (optional `shot`: src, dark, alt, caption, fit: true shows the whole image) */
+  /* The work itself on the card face. Optional `shot`: src, dark (dark-mode version), full (bigger file to open on click), alt, caption. */
   function shotNode(s) {
-    const box = mk("div", "wc-visual wk-shot" + (s.fit ? " fit" : "")), b = mk("button", "wk-shot-btn"); b.type = "button";
-    b.setAttribute("aria-label", "Enlarge: " + (s.alt || "screenshot"));
-    const add = (src, cls) => b.appendChild(imgNode(src, s.alt || "", cls));
-    add(s.src, s.dark ? "wk-shot-l" : ""); if (s.dark) add(s.dark, "wk-shot-d");
-    b.addEventListener("click", () => lightbox(s.dark && document.documentElement.getAttribute("data-theme") === "dark" ? s.dark : s.src, s.alt));
+    const box = mk("div", "wc-visual wk-shot"), b = mk("button", "wk-shot-btn"); b.type = "button";
+    b.setAttribute("aria-label", "Enlarge: " + (s.alt || "picture of the work"));
+    b.appendChild(imgNode(s.src, s.alt || "", s.dark ? "wk-shot-l" : ""));
+    if (s.dark) b.appendChild(imgNode(s.dark, s.alt || "", "wk-shot-d"));
+    b.addEventListener("click", () => lightbox(s.full || (s.dark && document.documentElement.getAttribute("data-theme") === "dark" ? s.dark : s.src), s.alt));
     box.appendChild(b);
     if (s.caption) box.appendChild(mk("p", "wk-shot-cap", s.caption));
     return box;
@@ -153,8 +153,7 @@
     const steps = stepsOf(p);
     const card = mk("article", "wc wk-card"); card.id = "card-" + p.id;
     const body = mk("div", "wc-body");
-    if (has(p.metric)) body.appendChild(mk("span", "ds-label", p.metric));
-    body.appendChild(mk("h3", "wc-title", p.title || ""));
+    body.appendChild(mk("h3", "wc-title", (p.title || "").replace(/H-1B/g, "H\u20111B")));   // keep H-1B on one line
     if (has(p.hook)) body.appendChild(mk("p", "wc-sum", p.hook));
     const t = p.trace || {};
     if (has(t.problem) || has(t.move) || has(t.result)) {
@@ -169,9 +168,11 @@
     let dd = null;
     const links = (p.links || []).filter((l) => l && l.url);
     const demo = links.filter((l) => l.kind === "demo")[0];
-    if (demo) foot.appendChild(btn("Open the " + (demo.label || "demo").toLowerCase() + " ↗", demo.url, true, true));
+    const video = !demo && links.filter((l) => l.kind === "video")[0];
+    if (demo) foot.appendChild(btn("Open the " + (demo.label || "demo").toLowerCase().replace(/^(live|interactive) /, "") + " ↗", demo.url, true, true));
+    else if (video) foot.appendChild(btn("Watch the " + (video.label || "video").toLowerCase().replace(/^video /, "") + " ↗", video.url, true, true));
     if (steps.length) {
-      dd = mk("button", "ds-btn " + (demo ? "ds-btn-line" : "ds-btn-dark") + " wk-dd"); dd.type = "button";
+      dd = mk("button", "ds-btn " + (demo || video ? "ds-btn-line" : "ds-btn-dark") + " wk-dd"); dd.type = "button";
       dd.setAttribute("aria-expanded", "false"); dd.setAttribute("aria-controls", "walk-" + p.id);
       dd.appendChild(mk("span", "", label)); dd.appendChild(mk("i", "", "+"));
       if (p.hint) dd.title = p.hint;
@@ -183,7 +184,7 @@
     /* optional "front": true on a link puts it beside Repo on the card face (for example a certificate). It stays in the deep dive too. */
     const front = links.filter((l) => l !== repo && l.front === true);
     front.forEach((l) => foot.appendChild(btn(l.label || "Link", l.url, false, true)));
-    if (!steps.length) links.filter((l) => l !== repo && l !== demo && front.indexOf(l) < 0).forEach((l) => foot.appendChild(btn(l.label || "Link", l.url, false, true)));
+    if (!steps.length) links.filter((l) => l !== repo && l !== demo && l !== video && front.indexOf(l) < 0).forEach((l) => foot.appendChild(btn(l.label || "Link", l.url, false, true)));
     if (foot.children.length) body.appendChild(foot);
     card.appendChild(body);
     card.appendChild(p.shot ? shotNode(p.shot) : picture(p));
@@ -191,7 +192,7 @@
 
     /* walkthrough: built on first open */
     const walk = mk("div", "wk-walk"); walk.id = "walk-" + p.id; walk.hidden = true;
-    const vis = p.visual ? [p.visual, p.visualAlt] : (p.images && p.images[0] && p.images[0].src) ? [p.images[0].src, p.images[0].alt] : null;
+    const vis = p.visual ? [p.visual, p.visualAlt] : (p.images && p.images[0] && p.images[0].src) ? [p.images[0].src, p.images[0].alt] : p.shot ? [p.shot.src, p.shot.alt] : null;
     const dia = p.diagram ? [p.diagram, p.diagramAlt] : null;
     let built = false, step = 0, media, chartBox, cap, counter, h, text, endBox, dots, back, next, curImg = null;
 
@@ -328,7 +329,6 @@
         const sec = mk("section", "wk-lane"); sec.id = lane.id; sec.setAttribute("aria-labelledby", lane.id + "-h");
         const wrap = mk("div", "wrap");
         const head = mk("div", "wk-lane-head"), left = mk("div");
-        left.appendChild(mk("span", "ds-label", live.length === 1 ? "1 case" : live.length + " cases"));
         const h2 = mk("h2", "", lane.name || ""); h2.id = lane.id + "-h"; left.appendChild(h2);
         head.appendChild(left);
         if (has(lane.blurb)) head.appendChild(mk("p", "", lane.blurb));
