@@ -826,9 +826,10 @@
             "big": "About $100"
           },
           "shot": {
-            "src": "shots/gig.png",
-            "alt": "Bank admin screen in the prototype: referral counts by status and a status funnel",
-            "caption": "Bank admin screen in the prototype. Demo data."
+            "src": "shots/gig-check.png",
+            "full": "https://raw.githubusercontent.com/lorisca-analytics/gig-worker-referral-platform/main/assets/screenshots/08-income-verification.png",
+            "alt": "Prototype screen: a gig worker's side income marked verified against deposit data, and progress to the referral reward",
+            "caption": "The bank's check on one referral, in the prototype. Demo data."
           }
         }
       ],

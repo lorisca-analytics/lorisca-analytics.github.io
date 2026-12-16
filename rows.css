@@ -135,11 +135,16 @@
 @media (min-width: 821px) { .wk-card { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); } }
 .wk-card .wc-body { align-content: center; }
 .wk-card .wc-title { text-wrap: balance; }
-.wk-card .wc-trace { grid-template-columns: minmax(0, 1fr); gap: .55rem; padding: 0; }
-.wk-card .wc-trace::before, .wk-card .wc-trace::after, .wk-card .wc-trace li::before { content: none; }
-.wk-card .wc-trace li { grid-template-columns: 4.6rem minmax(0, 1fr); gap: .6rem; padding: 0; align-items: baseline; }
-.wk-card .wc-trace .ds-label { font-size: .84rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--steel); }
-.wk-card .wc-trace li > span:last-child { font-size: .96rem; line-height: 1.4; }
+/* Same dots and line as the phone layout, at every width */
+.wk-card .wc-trace { grid-template-columns: minmax(0, 1fr); padding-left: 1.4rem; }
+.wk-card .wc-trace::before, .wk-card .wc-trace::after { left: 5px; top: 4px; bottom: 4px; width: 2px; height: auto; right: auto; }
+.wk-card .wc-trace::after { height: 0; transition: height .7s var(--ease); }
+.wk-card:hover .wc-trace::after, .wk-card:focus-within .wc-trace::after { width: 2px; height: calc(100% - 8px); }
+.wk-card .wc-trace li { padding: 0 0 .8rem; }
+.wk-card .wc-trace li:last-child { padding-bottom: 0; }
+.wk-card .wc-trace li::before { left: -1.4rem; top: 4px; }
+/* Phones: title first, then the picture */
+@media (max-width: 820px) { .wk-card .wc-visual { order: 0; border-top: 1px solid var(--line); border-bottom: 0; } }
 .wk-shot { gap: .6rem; padding: clamp(1rem, 2vw, 1.4rem); }
 .wk-shot-btn { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--white); cursor: zoom-in; overflow: hidden; }
 .wk-shot-btn img { display: block; width: 100%; height: auto; }
