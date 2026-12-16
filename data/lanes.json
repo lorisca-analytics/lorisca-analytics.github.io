@@ -431,7 +431,7 @@
             }
           ],
           "body": {
-            "problem": "I'm on an F-1 visa. The job search means finding the right role and an employer who'll go the full distance: OPT to STEM OPT to H-1B. I needed to know whether the business roles I'd apply to get sponsored as often, and pay as well, as the data-and-analytics roles.",
+            "problem": "I needed to know whether business roles get sponsored as often, and pay as well, as data-and-analytics roles.",
             "approach": "Filtered 137,866 Massachusetts H-1B filings (FY2020-2024) to 123,497 certified, normalized every wage to annual, grouped roles by federal occupation code instead of keywords, and compared business vs analytics with bootstrap confidence intervals on the medians.",
             "hers": "Caught 2,583 IT managers hiding in the business group through their occupation code. They'd inflated the business median to $115,000. Re-ran without them: $105,000. The notebook shows exactly what changed.",
             "result": "13,672 business filings vs 14,035 analytics. $105,000 vs $104,000 median pay, statistically the same. 0% vs 100% STEM: the H-1B clock is tighter on the business side.",
