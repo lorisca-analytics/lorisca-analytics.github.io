@@ -43,7 +43,9 @@
             "src": "shots/front-door.png",
             "full": "https://raw.githubusercontent.com/lorisca-analytics/recruitment-front-door/main/docs/candidate-card.png",
             "alt": "Top of a one-page candidate card with basics, work history, decision trail and probe points",
-            "caption": "The interviewer's one-page candidate card. Synthetic data."
+            "caption": "The interviewer's one-page candidate card. Synthetic data.",
+            "w": 820,
+            "h": 410
           }
         },
         {
@@ -106,7 +108,9 @@
             "src": "shots/attrition-light.png",
             "dark": "shots/attrition-dark.png",
             "alt": "After 12 months, 40% of new hires under top-seller leaders are still there, against 52% under average-seller leaders",
-            "caption": "Percent of new hires still in post, by month. Synthetic data."
+            "caption": "Percent of new hires still in post, by month. Synthetic data.",
+            "w": 1280,
+            "h": 820
           }
         },
         {
@@ -172,7 +176,9 @@
             "src": "shots/hr-light.svg",
             "dark": "shots/hr-dark.svg",
             "alt": "Accident rate by site, 2016 to 2017. The rate rose at all four sites. With engagement held at 2016 levels, 2017 barely changes except at Southfield",
-            "caption": "Employees with an accident that year, by site. Synthetic data."
+            "caption": "Employees with an accident that year, by site. Synthetic data.",
+            "w": 1000,
+            "h": 510
           }
         },
         {
@@ -230,7 +236,9 @@
             "src": "shots/federal-light.png",
             "dark": "shots/federal-dark.png",
             "alt": "Line chart of Army separations reported each month since 2012, with the last two months ringed near zero",
-            "caption": "Army separations reported each month. The two ringed months fail my check."
+            "caption": "Army separations reported each month. The two ringed months fail my check.",
+            "w": 1302,
+            "h": 540
           }
         },
         {
@@ -318,7 +326,9 @@
             "src": "shots/h1b-light.svg",
             "dark": "shots/h1b-dark.svg",
             "alt": "Top five steady business-role sponsors by filings: Ernst and Young, Amazon, Deloitte and Touche, Google, Deloitte Consulting",
-            "caption": "Certified business-role filings, 2020 to 2023. Five of the steadiest sponsors."
+            "caption": "Certified business-role filings, 2020 to 2023. Five of the steadiest sponsors.",
+            "w": 1000,
+            "h": 450
           }
         }
       ],
@@ -393,7 +403,9 @@
           "shot": {
             "src": "shots/superstore.png",
             "alt": "Profit by discount level: positive at 20 percent or less, negative at every level above",
-            "caption": "Story point 3 of 5 in the dashboard."
+            "caption": "Story point 3 of 5 in the dashboard.",
+            "w": 1665,
+            "h": 1097
           }
         },
         {
@@ -582,7 +594,9 @@
           "shot": {
             "src": "shots/delivery.png",
             "alt": "Pricing table comparing the current flat fee with the proposed volume-based price for each customer",
-            "caption": "Current flat fee against volume pricing, by customer."
+            "caption": "Current flat fee against volume pricing, by customer.",
+            "w": 1676,
+            "h": 883
           }
         },
         {
@@ -634,7 +648,9 @@
             "src": "shots/bike-light.svg",
             "dark": "shots/bike-dark.svg",
             "alt": "Operating profit by quarter: minus 286, minus 113, minus 360, minus 20, minus 717, then plus 703 thousand dollars",
-            "caption": "Operating profit by quarter."
+            "caption": "Operating profit by quarter.",
+            "w": 1000,
+            "h": 570
           }
         },
         {
@@ -689,7 +705,9 @@
             "src": "shots/relay-light.png",
             "dark": "shots/relay-dark.png",
             "alt": "Demo chart: daily demand rises past stock on hand in December, with the first warning marked days before stock runs out",
-            "caption": "One product line through December, in the demo. Made-up data."
+            "caption": "One product line through December, in the demo. Made-up data.",
+            "w": 1600,
+            "h": 707
           }
         },
         {
@@ -744,7 +762,9 @@
             "src": "shots/hardware-light.svg",
             "dark": "shots/hardware-dark.svg",
             "alt": "Launch schedule: the critical chain ends on Day 134, then 30 days with no task before launch on Day 164",
-            "caption": "The critical path I rebuilt. Certifications run beside it."
+            "caption": "The critical path I rebuilt. Certifications run beside it.",
+            "w": 1000,
+            "h": 490
           }
         }
       ],
@@ -829,7 +849,9 @@
             "src": "shots/gig-check.png",
             "full": "https://raw.githubusercontent.com/lorisca-analytics/gig-worker-referral-platform/main/assets/screenshots/08-income-verification.png",
             "alt": "Prototype screen: a gig worker's side income marked verified against deposit data, and progress to the referral reward",
-            "caption": "The bank's check on one referral, in the prototype. Demo data."
+            "caption": "The bank's check on one referral, in the prototype. Demo data.",
+            "w": 500,
+            "h": 408
           }
         }
       ],

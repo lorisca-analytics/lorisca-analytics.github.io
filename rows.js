@@ -98,8 +98,9 @@
   function shotNode(s) {
     const box = mk("div", "wc-visual wk-shot"), b = mk("button", "wk-shot-btn"); b.type = "button";
     b.setAttribute("aria-label", "Enlarge: " + (s.alt || "picture of the work"));
-    b.appendChild(imgNode(s.src, s.alt || "", s.dark ? "wk-shot-l" : ""));
-    if (s.dark) b.appendChild(imgNode(s.dark, s.alt || "", "wk-shot-d"));
+    const add = (src, cls) => { const im = imgNode(src, s.alt || "", cls); if (s.w && s.h) { im.width = s.w; im.height = s.h; } b.appendChild(im); };   // w and h hold the space, so card links land right
+    add(s.src, s.dark ? "wk-shot-l" : "");
+    if (s.dark) add(s.dark, "wk-shot-d");
     b.addEventListener("click", () => lightbox(s.full || (s.dark && document.documentElement.getAttribute("data-theme") === "dark" ? s.dark : s.src), s.alt));
     box.appendChild(b);
     if (s.caption) box.appendChild(mk("p", "wk-shot-cap", s.caption));
@@ -298,6 +299,27 @@
       const liveOf = (l) => (l.projects || []).filter((p) => p.status === "live");
       const showPipe = !!(page && page.showPipeline);
 
+      /* Focus: the card that was clicked, opened or reached by its #card-<id> link gets the ring, the others fade and blur.
+         Ends on Esc, on a click outside it, or once the reader has scrolled past it. */
+      let focused = null, seen = false;
+      const setFocus = (card) => {
+        if (focused && focused !== card) { focused.classList.remove("is-focus"); if (passed) passed.unobserve(focused); }
+        if (card && card !== focused) { seen = false; card.classList.add("is-focus"); if (passed) passed.observe(card); }
+        focused = card || null;
+        document.body.classList.toggle("wk-has-focus", !!focused);
+      };
+      const passed = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.target !== focused) return;
+        if (e.isIntersecting) seen = true; else if (seen) setFocus(null);
+      })) : null;
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest || e.target.closest(".wk-lightbox")) return;
+        const card = e.target.closest(".wk-card");
+        if (!card) { if (!openCard) setFocus(null); return; }
+        if (openCard || e.target.closest("a, button") || String(window.getSelection())) return;
+        setFocus(card === focused ? null : card);
+      });
+
       // one open card at a time, Esc closes, arrow keys step
       let openCard = null;
       const ctl = {
@@ -306,6 +328,7 @@
           const willOpen = openCard !== card;
           card._set(willOpen); openCard = willOpen ? card : null;
           document.body.classList.toggle("wk-has-open", !!openCard);
+          setFocus(openCard);
           if (willOpen) {
             const top = card.getBoundingClientRect().top;
             if (top < 80 || top > window.innerHeight * 0.6) window.scrollTo({ top: top + window.scrollY - 130, behavior: reduce ? "auto" : "smooth" });
@@ -313,6 +336,7 @@
         },
       };
       document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !openCard && !document.querySelector(".wk-lightbox")) setFocus(null);
         if (!openCard || document.querySelector(".wk-lightbox")) return;
         if (e.target.closest && e.target.closest("input, textarea, select, [role=dialog]")) return;
         if (e.key === "Escape") ctl.toggle(openCard);
@@ -366,7 +390,7 @@
       }
 
       // A link to #card-<id> (Home's Deep dive buttons, resume links) scrolls to that
-      // card and rings it for a moment. It never opens the deep dive or rewrites the URL.
+      // card, rings it and blurs the others (setFocus). It never opens the deep dive or rewrites the URL.
       const safeId = (x) => { try { return decodeURIComponent(x); } catch (e) { return x; } };
       const focusFromHash = () => {
         const m = /^#card-(.+)$/.exec(location.hash);
@@ -375,18 +399,17 @@
         const lane = c.closest("section");
         if (lane && lane.hidden) { const all = document.querySelector('.wk-chip[data-id="all"]'); if (all) all.click(); }
         setTimeout(() => {
-          c.scrollIntoView({ block: "center" });
-          c.classList.remove("is-linked"); void c.offsetWidth; c.classList.add("is-linked");
-          setTimeout(() => c.classList.remove("is-linked"), 2400);
+          c.scrollIntoView({ block: "start", behavior: "instant" });
+          setFocus(c);
         }, 60);
       };
       focusFromHash();
       window.addEventListener("hashchange", focusFromHash);
-      // Pictures above the card can still be loading and push it down. Centre it again once they have.
+      // Pictures above the card can still be loading and push it down. Place it again once they have.
       if (document.readyState !== "complete") window.addEventListener("load", () => {
         const m = /^#(?:card|build)-(.+)$/.exec(location.hash);
         const c = m && document.getElementById("card-" + safeId(m[1]));
-        if (c) c.scrollIntoView({ block: "center" });
+        if (c) c.scrollIntoView({ block: "start", behavior: "instant" });
       }, { once: true });
 
       // one fade-in per card, only below the first screen
