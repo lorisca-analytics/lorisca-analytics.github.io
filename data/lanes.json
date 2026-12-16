@@ -181,7 +181,7 @@
           "status": "live",
           "group": "work",
           "year": "2026",
-          "hook": "An HR analytics case on employee data from a 1,470-person company. The quick read said fund an engagement program at the one site where disengagement jumped. I checked it first. Holding each site's disengagement at its 2016 level, the 2017 accident rate barely moves, and almost all the extra accidents were mild. So I'd check how incidents get reported before spending on engagement. The same check on recruiting data showed channels can't be ranked until hire source is tracked.",
+          "hook": "The quick read said fund engagement at one site. I checked first. Almost all the extra accidents were mild.",
           "metric": "HR analytics · 1,470 employees · R",
           "trace": {
             "problem": "The obvious HR answer points at the wrong fix",
@@ -190,7 +190,7 @@
           },
           "cardVisual": {
             "kind": "bars",
-            "label": "Mild accidents, 2016 and 2017",
+            "label": "Mild accidents, 2016 and 2017, synthetic HR data",
             "aLabel": "2016",
             "aValue": 87,
             "aText": "87",
@@ -241,10 +241,10 @@
           "status": "live",
           "group": "work",
           "year": "2024",
-          "hook": "Field sales kept losing people after I fixed hiring. I joined intake, exit interview, performance and training records and traced the exits to team leaders promoted for their sales numbers alone. This repo rebuilds that view on synthetic data.",
+          "hook": "I fixed hiring and people still left. The exits traced back to team leaders promoted for sales numbers alone.",
           "metric": "I cut department turnover about 15% (2023) and 17% (2024)",
           "trace": {
-            "problem": "I fixed hiring, and people kept leaving",
+            "problem": "High turnover looked like a hiring problem",
             "move": "One joined view, exits tied to each team leader's promotion route",
             "result": "I tightened hiring criteria, and Training reworked promotion assessment"
           },
@@ -289,7 +289,14 @@
             }
           ],
           "visual": "https://raw.githubusercontent.com/lorisca-analytics/sales-attrition-evidence-layer/main/docs/dashboard-light.png",
-          "visualAlt": "Dashboard showing exits per 100 sellers by region and by how the team leader was promoted, raw and after controls"
+          "visualAlt": "Dashboard showing exits per 100 sellers by region and by how the team leader was promoted, raw and after controls",
+          "shot": {
+            "src": "shots/attrition-light.png",
+            "dark": "shots/attrition-dark.png",
+              "fit": true,
+            "alt": "Dashboard chart: after 12 months, 40% of new hires under top-seller leaders are still there, against 52% under average-seller leaders",
+            "caption": "New hires still in post, by month. Synthetic data"
+          }
         }
       ],
       "pipeline": [
@@ -766,6 +773,11 @@
             "bValue": 100,
             "bText": "About $100",
             "big": "About $100"
+          },
+          "shot": {
+            "src": "shots/gig.png",
+            "alt": "Bank admin screen in the prototype: referral counts by status and a status funnel",
+            "caption": "Bank admin screen in the prototype. Demo data"
           }
         }
       ],

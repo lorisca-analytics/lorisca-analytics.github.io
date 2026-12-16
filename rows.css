@@ -129,3 +129,16 @@
 .wk-card.open:has(> .wk-walk:not(.no-fig)) > .wc-visual { display: none; }
 .wk-has-open .wk-rv.in:not(.open) { opacity: .42; }
 .wk-has-open .wk-rv.in:not(.open):hover, .wk-has-open .wk-rv.in:not(.open):focus-within { opacity: 1; }
+
+.wk-card .wc-title { text-wrap: balance; }
+/* ---------- a real screen on the card face ---------- */
+.wk-shot { padding: 0; gap: 0; align-content: stretch; grid-template-rows: minmax(0, 1fr) auto; }
+.wk-shot-btn { position: relative; display: block; width: 100%; min-height: 300px; padding: 0; border: 0; background: none; cursor: zoom-in; overflow: hidden; }
+.wk-shot-btn img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.wk-shot.fit .wk-shot-btn { background: var(--white); }
+.wk-shot.fit .wk-shot-btn img { object-fit: contain; object-position: center; }
+.wk-shot-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.wk-shot-cap { margin: 0; padding: .7rem 1.1rem; font-size: .84rem; color: var(--steel); border-top: 1px solid var(--line); }
+.wk-shot-d, [data-theme="dark"] .wk-shot-l { display: none; }
+[data-theme="dark"] .wk-shot-d { display: block; }
+@media (max-width: 820px) { .wk-shot-btn { min-height: 0; aspect-ratio: 3 / 2; } }

@@ -94,6 +94,18 @@
   }
 
   /* ---------- deep dive charts (optional `chart` on a project) ---------- */
+  /* a real screen of the work on the card face (optional `shot`: src, dark, alt, caption, fit: true shows the whole image) */
+  function shotNode(s) {
+    const box = mk("div", "wc-visual wk-shot" + (s.fit ? " fit" : "")), b = mk("button", "wk-shot-btn"); b.type = "button";
+    b.setAttribute("aria-label", "Enlarge: " + (s.alt || "screenshot"));
+    const add = (src, cls) => b.appendChild(imgNode(src, s.alt || "", cls));
+    add(s.src, s.dark ? "wk-shot-l" : ""); if (s.dark) add(s.dark, "wk-shot-d");
+    b.addEventListener("click", () => lightbox(s.dark && document.documentElement.getAttribute("data-theme") === "dark" ? s.dark : s.src, s.alt));
+    box.appendChild(b);
+    if (s.caption) box.appendChild(mk("p", "wk-shot-cap", s.caption));
+    return box;
+  }
+
   function chartNode(c) {
     if (!c || !c.type) return null;
     const box = mk("div", "wk-chart");
@@ -155,27 +167,26 @@
     const foot = mk("div", "wc-foot");
     const label = p.btnLabel || "Deep dive";
     let dd = null;
+    const links = (p.links || []).filter((l) => l && l.url);
+    const demo = links.filter((l) => l.kind === "demo")[0];
+    if (demo) foot.appendChild(btn("Open the " + (demo.label || "demo").toLowerCase() + " ↗", demo.url, true, true));
     if (steps.length) {
-      dd = mk("button", "ds-btn ds-btn-dark wk-dd"); dd.type = "button";
+      dd = mk("button", "ds-btn " + (demo ? "ds-btn-line" : "ds-btn-dark") + " wk-dd"); dd.type = "button";
       dd.setAttribute("aria-expanded", "false"); dd.setAttribute("aria-controls", "walk-" + p.id);
       dd.appendChild(mk("span", "", label)); dd.appendChild(mk("i", "", "+"));
       if (p.hint) dd.title = p.hint;
       dd.addEventListener("click", () => ctl.toggle(card));
       foot.appendChild(dd);
     }
-    const links = (p.links || []).filter((l) => l && l.url);
     const repo = links.filter((l) => l.kind === "github")[0];
     if (repo) foot.appendChild(btn(repo.label || "Repo", repo.url, false, true));
     /* optional "front": true on a link puts it beside Repo on the card face (for example a certificate). It stays in the deep dive too. */
     const front = links.filter((l) => l !== repo && l.front === true);
     front.forEach((l) => foot.appendChild(btn(l.label || "Link", l.url, false, true)));
-    const more = links.length - (repo ? 1 : 0) - front.length;
-    if (more > 0 && steps.length) foot.appendChild(mk("span", "wc-note", more === 1 ? "1 more link in the deep dive" : more + " more links in the deep dive"));
-    else if (p.tools && p.tools.length) foot.appendChild(mk("span", "wc-note", p.tools.join(", ")));
-    if (!steps.length) links.filter((l) => l !== repo && front.indexOf(l) < 0).forEach((l) => foot.appendChild(btn(l.label || "Link", l.url, false, true)));
+    if (!steps.length) links.filter((l) => l !== repo && l !== demo && front.indexOf(l) < 0).forEach((l) => foot.appendChild(btn(l.label || "Link", l.url, false, true)));
     if (foot.children.length) body.appendChild(foot);
     card.appendChild(body);
-    card.appendChild(picture(p));
+    card.appendChild(p.shot ? shotNode(p.shot) : picture(p));
     if (!steps.length) return card;
 
     /* walkthrough: built on first open */
@@ -212,6 +223,7 @@
       links.forEach((l) => { const demo = l.kind === "demo" || l.kind === "video"; ev.appendChild(btn((l.label || "Link") + (l.kind === "github" ? " →" : " ↗"), l.url, demo, true)); });
       (p.files || []).filter((f) => f.public && f.src).forEach((f) => ev.appendChild(btn((f.title || "File") + " ↗", f.src, false, true)));
       if (ev.children.length) { endBox.appendChild(mk("span", "ds-label", "Evidence")); endBox.appendChild(ev); }
+      if (p.tools && p.tools.length) endBox.appendChild(mk("p", "wk-setting", p.tools.join(", ")));
       if (p.setting) endBox.appendChild(mk("p", "wk-setting", p.setting));
       panel.appendChild(endBox);
 
