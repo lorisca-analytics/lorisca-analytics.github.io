@@ -94,6 +94,19 @@
   }
 
   /* ---------- deep dive charts (optional `chart` on a project) ---------- */
+  /* The work itself on the card face. Optional `shot`: src, dark (dark-mode version), full (bigger file to open on click), alt, caption. */
+  function shotNode(s) {
+    const box = mk("div", "wc-visual wk-shot"), b = mk("button", "wk-shot-btn"); b.type = "button";
+    b.setAttribute("aria-label", "Enlarge: " + (s.alt || "picture of the work"));
+    const add = (src, cls) => { const im = imgNode(src, s.alt || "", cls); if (s.w && s.h) { im.width = s.w; im.height = s.h; } b.appendChild(im); };   // w and h hold the space, so card links land right
+    add(s.src, s.dark ? "wk-shot-l" : "");
+    if (s.dark) add(s.dark, "wk-shot-d");
+    b.addEventListener("click", () => lightbox(s.full || (s.dark && document.documentElement.getAttribute("data-theme") === "dark" ? s.dark : s.src), s.alt));
+    box.appendChild(b);
+    if (s.caption) box.appendChild(mk("p", "wk-shot-cap", s.caption));
+    return box;
+  }
+
   function chartNode(c) {
     if (!c || !c.type) return null;
     const box = mk("div", "wk-chart");
@@ -141,8 +154,7 @@
     const steps = stepsOf(p);
     const card = mk("article", "wc wk-card"); card.id = "card-" + p.id;
     const body = mk("div", "wc-body");
-    if (has(p.metric)) body.appendChild(mk("span", "ds-label", p.metric));
-    body.appendChild(mk("h3", "wc-title", p.title || ""));
+    body.appendChild(mk("h3", "wc-title", (p.title || "").replace(/H-1B/g, "H\u20111B")));   // keep H-1B on one line
     if (has(p.hook)) body.appendChild(mk("p", "wc-sum", p.hook));
     const t = p.trace || {};
     if (has(t.problem) || has(t.move) || has(t.result)) {
@@ -155,32 +167,33 @@
     const foot = mk("div", "wc-foot");
     const label = p.btnLabel || "Deep dive";
     let dd = null;
+    const links = (p.links || []).filter((l) => l && l.url);
+    const demo = links.filter((l) => l.kind === "demo")[0];
+    const video = !demo && links.filter((l) => l.kind === "video")[0];
+    if (demo) foot.appendChild(btn("Open the " + (demo.label || "demo").toLowerCase().replace(/^(live|interactive) /, "") + " ↗", demo.url, true, true));
+    else if (video) foot.appendChild(btn("Watch the " + (video.label || "video").toLowerCase().replace(/^video /, "") + " ↗", video.url, true, true));
     if (steps.length) {
-      dd = mk("button", "ds-btn ds-btn-dark wk-dd"); dd.type = "button";
+      dd = mk("button", "ds-btn " + (demo || video ? "ds-btn-line" : "ds-btn-dark") + " wk-dd"); dd.type = "button";
       dd.setAttribute("aria-expanded", "false"); dd.setAttribute("aria-controls", "walk-" + p.id);
       dd.appendChild(mk("span", "", label)); dd.appendChild(mk("i", "", "+"));
       if (p.hint) dd.title = p.hint;
       dd.addEventListener("click", () => ctl.toggle(card));
       foot.appendChild(dd);
     }
-    const links = (p.links || []).filter((l) => l && l.url);
     const repo = links.filter((l) => l.kind === "github")[0];
     if (repo) foot.appendChild(btn(repo.label || "Repo", repo.url, false, true));
     /* optional "front": true on a link puts it beside Repo on the card face (for example a certificate). It stays in the deep dive too. */
     const front = links.filter((l) => l !== repo && l.front === true);
     front.forEach((l) => foot.appendChild(btn(l.label || "Link", l.url, false, true)));
-    const more = links.length - (repo ? 1 : 0) - front.length;
-    if (more > 0 && steps.length) foot.appendChild(mk("span", "wc-note", more === 1 ? "1 more link in the deep dive" : more + " more links in the deep dive"));
-    else if (p.tools && p.tools.length) foot.appendChild(mk("span", "wc-note", p.tools.join(", ")));
-    if (!steps.length) links.filter((l) => l !== repo && front.indexOf(l) < 0).forEach((l) => foot.appendChild(btn(l.label || "Link", l.url, false, true)));
+    if (!steps.length) links.filter((l) => l !== repo && l !== demo && l !== video && front.indexOf(l) < 0).forEach((l) => foot.appendChild(btn(l.label || "Link", l.url, false, true)));
     if (foot.children.length) body.appendChild(foot);
     card.appendChild(body);
-    card.appendChild(picture(p));
+    card.appendChild(p.shot ? shotNode(p.shot) : picture(p));
     if (!steps.length) return card;
 
     /* walkthrough: built on first open */
     const walk = mk("div", "wk-walk"); walk.id = "walk-" + p.id; walk.hidden = true;
-    const vis = p.visual ? [p.visual, p.visualAlt] : (p.images && p.images[0] && p.images[0].src) ? [p.images[0].src, p.images[0].alt] : null;
+    const vis = p.visual ? [p.visual, p.visualAlt] : (p.images && p.images[0] && p.images[0].src) ? [p.images[0].src, p.images[0].alt] : p.shot ? [p.shot.src, p.shot.alt] : null;
     const dia = p.diagram ? [p.diagram, p.diagramAlt] : null;
     let built = false, step = 0, media, chartBox, cap, counter, h, text, endBox, dots, back, next, curImg = null;
 
@@ -212,6 +225,7 @@
       links.forEach((l) => { const demo = l.kind === "demo" || l.kind === "video"; ev.appendChild(btn((l.label || "Link") + (l.kind === "github" ? " →" : " ↗"), l.url, demo, true)); });
       (p.files || []).filter((f) => f.public && f.src).forEach((f) => ev.appendChild(btn((f.title || "File") + " ↗", f.src, false, true)));
       if (ev.children.length) { endBox.appendChild(mk("span", "ds-label", "Evidence")); endBox.appendChild(ev); }
+      if (p.tools && p.tools.length) endBox.appendChild(mk("p", "wk-setting", p.tools.join(", ")));
       if (p.setting) endBox.appendChild(mk("p", "wk-setting", p.setting));
       panel.appendChild(endBox);
 
@@ -285,6 +299,27 @@
       const liveOf = (l) => (l.projects || []).filter((p) => p.status === "live");
       const showPipe = !!(page && page.showPipeline);
 
+      /* Focus: the card that was clicked, opened or reached by its #card-<id> link gets the ring, the others fade and blur.
+         Ends on Esc, on a click outside it, or once the reader has scrolled past it. */
+      let focused = null, seen = false;
+      const setFocus = (card) => {
+        if (focused && focused !== card) { focused.classList.remove("is-focus"); if (passed) passed.unobserve(focused); }
+        if (card && card !== focused) { seen = false; card.classList.add("is-focus"); if (passed) passed.observe(card); }
+        focused = card || null;
+        document.body.classList.toggle("wk-has-focus", !!focused);
+      };
+      const passed = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.target !== focused) return;
+        if (e.isIntersecting) seen = true; else if (seen) setFocus(null);
+      })) : null;
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest || e.target.closest(".wk-lightbox")) return;
+        const card = e.target.closest(".wk-card");
+        if (!card) { if (!openCard) setFocus(null); return; }
+        if (openCard || e.target.closest("a, button") || String(window.getSelection())) return;
+        setFocus(card === focused ? null : card);
+      });
+
       // one open card at a time, Esc closes, arrow keys step
       let openCard = null;
       const ctl = {
@@ -293,6 +328,7 @@
           const willOpen = openCard !== card;
           card._set(willOpen); openCard = willOpen ? card : null;
           document.body.classList.toggle("wk-has-open", !!openCard);
+          setFocus(openCard);
           if (willOpen) {
             const top = card.getBoundingClientRect().top;
             if (top < 80 || top > window.innerHeight * 0.6) window.scrollTo({ top: top + window.scrollY - 130, behavior: reduce ? "auto" : "smooth" });
@@ -300,6 +336,7 @@
         },
       };
       document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !openCard && !document.querySelector(".wk-lightbox")) setFocus(null);
         if (!openCard || document.querySelector(".wk-lightbox")) return;
         if (e.target.closest && e.target.closest("input, textarea, select, [role=dialog]")) return;
         if (e.key === "Escape") ctl.toggle(openCard);
@@ -316,7 +353,6 @@
         const sec = mk("section", "wk-lane"); sec.id = lane.id; sec.setAttribute("aria-labelledby", lane.id + "-h");
         const wrap = mk("div", "wrap");
         const head = mk("div", "wk-lane-head"), left = mk("div");
-        left.appendChild(mk("span", "ds-label", live.length === 1 ? "1 case" : live.length + " cases"));
         const h2 = mk("h2", "", lane.name || ""); h2.id = lane.id + "-h"; left.appendChild(h2);
         head.appendChild(left);
         if (has(lane.blurb)) head.appendChild(mk("p", "", lane.blurb));
@@ -354,7 +390,7 @@
       }
 
       // A link to #card-<id> (Home's Deep dive buttons, resume links) scrolls to that
-      // card and rings it for a moment. It never opens the deep dive or rewrites the URL.
+      // card, rings it and blurs the others (setFocus). It never opens the deep dive or rewrites the URL.
       const safeId = (x) => { try { return decodeURIComponent(x); } catch (e) { return x; } };
       const focusFromHash = () => {
         const m = /^#card-(.+)$/.exec(location.hash);
@@ -363,18 +399,17 @@
         const lane = c.closest("section");
         if (lane && lane.hidden) { const all = document.querySelector('.wk-chip[data-id="all"]'); if (all) all.click(); }
         setTimeout(() => {
-          c.scrollIntoView({ block: "center" });
-          c.classList.remove("is-linked"); void c.offsetWidth; c.classList.add("is-linked");
-          setTimeout(() => c.classList.remove("is-linked"), 2400);
+          c.scrollIntoView({ block: "start", behavior: "instant" });
+          setFocus(c);
         }, 60);
       };
       focusFromHash();
       window.addEventListener("hashchange", focusFromHash);
-      // Pictures above the card can still be loading and push it down. Centre it again once they have.
+      // Pictures above the card can still be loading and push it down. Place it again once they have.
       if (document.readyState !== "complete") window.addEventListener("load", () => {
         const m = /^#(?:card|build)-(.+)$/.exec(location.hash);
         const c = m && document.getElementById("card-" + safeId(m[1]));
-        if (c) c.scrollIntoView({ block: "center" });
+        if (c) c.scrollIntoView({ block: "start", behavior: "instant" });
       }, { once: true });
 
       // one fade-in per card, only below the first screen

@@ -6,9 +6,245 @@
       "blurb": "Hiring, retention, and workforce data.",
       "projects": [
         {
+          "id": "recruitment-front-door",
+          "repo": "lorisca-analytics/recruitment-front-door",
+          "title": "The recruitment front door",
+          "status": "live",
+          "group": "work",
+          "hook": "Every screened candidate, from every portal, through one door. Fixed rules decide eligibility on paper. The interview decides selection.",
+          "metric": "Hiring turnaround about -80%",
+          "trace": {
+            "problem": "Many portals, many shapes, re-typed by hand",
+            "move": "One door, one record per person",
+            "result": "Hiring turnaround dropped about 80%"
+          },
+          "body": {
+            "problem": "Each job portal handed screened candidates over in its own export format. Recruiters re-typed each one into trackers, the same person could show up twice, and eligibility was judged by reading CVs.",
+            "approach": "Recruiters sent every screened candidate the same form link. Repeat registrations were caught by email, WhatsApp number, or name plus birth date. Fixed rules settled eligibility on paper, and each eligible candidate got a one-page case file for the interview.",
+            "hers": "I designed and ran this system at a bank in Indonesia. This repo is a rewrite from scratch with synthetic data.",
+            "result": "Hiring turnaround dropped about 80% and admin work about 60%, with 10,000+ CVs a year coming through the one door."
+          },
+          "tools": [
+            "Google Sheets",
+            "Apps Script",
+            "TypeScript",
+            "Jest"
+          ],
+          "links": [
+            {
+              "label": "Repo",
+              "url": "https://github.com/lorisca-analytics/recruitment-front-door",
+              "kind": "github"
+            }
+          ],
+          "visual": "https://raw.githubusercontent.com/lorisca-analytics/recruitment-front-door/main/docs/candidate-card.png",
+          "visualAlt": "Sample one-page candidate card with the decision trail and probe points",
+          "shot": {
+            "src": "shots/front-door.png",
+            "full": "https://raw.githubusercontent.com/lorisca-analytics/recruitment-front-door/main/docs/candidate-card.png",
+            "alt": "Top of a one-page candidate card with basics, work history, decision trail and probe points",
+            "caption": "The interviewer's one-page candidate card. Synthetic data.",
+            "w": 820,
+            "h": 410
+          }
+        },
+        {
+          "id": "sales-attrition-evidence-layer",
+          "repo": "lorisca-analytics/sales-attrition-evidence-layer",
+          "title": "Attrition was a promotion problem",
+          "status": "live",
+          "group": "work",
+          "year": "2024",
+          "hook": "I joined four sets of HR records and traced the exits to team leaders promoted for their sales numbers alone.",
+          "metric": "I cut department turnover about 15% (2023) and 17% (2024)",
+          "trace": {
+            "problem": "I fixed hiring, and people kept leaving",
+            "move": "One joined view, exits tied to each leader's promotion route",
+            "result": "I cut department turnover about 15% (2023) and 17% (2024)"
+          },
+          "cardVisual": {
+            "kind": "bars",
+            "label": "Exits per 100 sellers a year, synthetic data, after controls",
+            "aLabel": "Leader promoted as top seller",
+            "aValue": 76.5,
+            "aText": "76.5",
+            "bLabel": "Leader was an average seller",
+            "bValue": 53.1,
+            "bText": "53.1"
+          },
+          "body": {
+            "problem": "The field sales team had the highest turnover in a sales force where turnover was high everywhere. Leadership saw a hiring problem. I fixed hiring first, and people kept leaving. No record said who reported to whom or who had been promoted, and the exit form doesn't name the leader.",
+            "approach": "At the bank I joined the records HR kept apart and compared exits under team leaders promoted for their own sales numbers with exits under leaders who had been average sellers. This repo rebuilds that view on synthetic records. It links sellers to leaders through the team's center code, reads each leader's promotion from their job-title history, holds branch, tenure, team size and month still, and checks the method on 20 datasets with no effect built in.",
+            "hers": "I built the evidence and made the case to leadership, and my direct manager carried it upward. Training owned the changes to manager training and curriculum.",
+            "result": "Teams under leaders promoted as top sellers lost people faster than teams under leaders who had been average sellers with good people skills. I tightened hiring criteria, and Training reworked promotion assessment and manager training. I cut department turnover about 15% (2023) and 17% (2024)."
+          },
+          "calls": [
+            "Linked sellers to leaders through the team's center code, because no record says who reports to whom.",
+            "Held branch still, because busy branches promote top sellers more often and lose more people anyway.",
+            "Ran the method on 20 datasets with no effect built in, after a single run missed zero."
+          ],
+          "tools": [
+            "Python",
+            "pandas",
+            "statsmodels",
+            "Data contract",
+            "Synthetic data"
+          ],
+          "links": [
+            {
+              "label": "Repo",
+              "url": "https://github.com/lorisca-analytics/sales-attrition-evidence-layer",
+              "kind": "github"
+            },
+            {
+              "label": "Dashboard",
+              "url": "https://lorisca-analytics.github.io/sales-attrition-evidence-layer/",
+              "kind": "demo"
+            }
+          ],
+          "visual": "https://raw.githubusercontent.com/lorisca-analytics/sales-attrition-evidence-layer/main/docs/dashboard-light.png",
+          "visualAlt": "Dashboard showing exits per 100 sellers by region and by how the team leader was promoted, raw and after controls",
+          "shot": {
+            "src": "shots/attrition-light.png",
+            "dark": "shots/attrition-dark.png",
+            "alt": "After 12 months, 40% of new hires under top-seller leaders are still there, against 52% under average-seller leaders",
+            "caption": "Percent of new hires still in post, by month. Synthetic data.",
+            "w": 1280,
+            "h": 820
+          }
+        },
+        {
+          "id": "people-analytics-r",
+          "repo": "lorisca-analytics/people-analytics-r",
+          "title": "HR analytics in R: why accidents rose at every site",
+          "status": "live",
+          "group": "work",
+          "year": "2026",
+          "hook": "The quick read blamed disengagement. It explains about 3% of the rise, and 49 of the 52 extra accidents were mild.",
+          "metric": "HR analytics · 1,470 employees · R",
+          "trace": {
+            "problem": "The obvious HR answer points at the wrong fix",
+            "move": "Paired tests and a what-if before any ranking",
+            "result": "Check incident reporting before funding a program"
+          },
+          "cardVisual": {
+            "kind": "bars",
+            "label": "Mild accidents, 2016 and 2017, synthetic HR data",
+            "aLabel": "2016",
+            "aValue": 87,
+            "aText": "87",
+            "bLabel": "2017",
+            "bValue": 136,
+            "bText": "136"
+          },
+          "body": {
+            "problem": "Accidents rose companywide in a year. Southfield had the biggest rise, and it is the only site where disengagement went up noticeably, so the quick read says fund an engagement program there. On recruiting, the best \"channel\" by quota attainment turns out to be the 46% of hires with no source recorded.",
+            "approach": "I treated the accident data as the same 1,470 people measured twice, with paired tests and errors grouped by employee. I recomputed 2017 with each site's 2016 disengagement to see how much of the rise it explains, and split accidents by type. On recruiting, I compared untracked hires with tracked ones before comparing channels.",
+            "hers": "Solo project on a synthetic HR dataset. I chose which questions to lead with, the checks and the framing, and wrote the R code, tests and write-up.",
+            "result": "Disengagement explains about 3% of the companywide rise. Accidents rose at all four sites and among engaged staff, and 49 of the 52 extra accidents were mild, while moderate and severe ones didn't rise detectably (38 to 41). Untracked hires leave at 13% against 28%, and once they are set aside the four channels can't be told apart."
+          },
+          "calls": [
+            "Paired tests, because the same 1,470 people appear in both years.",
+            "Kept untracked hires as their own group instead of dropping them.",
+            "Used the usual top-rating line without tuning it, and showed every other cutoff next to it."
+          ],
+          "tools": [
+            "R",
+            "dplyr",
+            "ggplot2",
+            "sandwich",
+            "testthat"
+          ],
+          "links": [
+            {
+              "label": "Repo",
+              "url": "https://github.com/lorisca-analytics/people-analytics-r",
+              "kind": "github"
+            },
+            {
+              "label": "Certificate: HR Analytics in R (DataCamp)",
+              "url": "https://www.datacamp.com/statement-of-accomplishment/course/0f0a451a6bb3359417b6edd76cd0318f2368d2e9",
+              "kind": "other",
+              "front": true
+            }
+          ],
+          "visual": "https://raw.githubusercontent.com/lorisca-analytics/people-analytics-r/main/figures/1-accidents-by-site.png",
+          "visualAlt": "Accident rate by site in 2016 and 2017, with a what-if marker for 2017 sitting almost on top of the actual rate",
+          "diagram": "https://raw.githubusercontent.com/lorisca-analytics/people-analytics-r/main/figures/3-attrition-by-source.png",
+          "diagramAlt": "Attrition by recruiting source, with hires who have no recorded source far below every tracked channel",
+          "shot": {
+            "src": "shots/hr-light.svg",
+            "dark": "shots/hr-dark.svg",
+            "alt": "Accident rate by site, 2016 to 2017. The rate rose at all four sites. With engagement held at 2016 levels, 2017 barely changes except at Southfield",
+            "caption": "Employees with an accident that year, by site. Synthetic data.",
+            "w": 1000,
+            "h": 510
+          }
+        },
+        {
+          "id": "federal-attrition-signals",
+          "repo": "lorisca-analytics/federal-attrition-signals",
+          "title": "Who leaves federal agencies first",
+          "status": "live",
+          "group": "work",
+          "year": "2026",
+          "hook": "The Army reported 9 departures in a month that usually has about 1,860. I check the data before ranking any agency.",
+          "metric": "Army: 9 separations reported in Sep 2026, against a usual month of about 1,860",
+          "trace": {
+            "problem": "Missing data and seasonal jobs skew the ranking",
+            "move": "Coverage check, permanent staff ranked apart",
+            "result": "VA and the Army top five in permanent-staff quits, FY2012 to FY2024"
+          },
+          "cardVisual": {
+            "kind": "bars",
+            "label": "Army separations in OPM's September file",
+            "aLabel": "Sep 2024",
+            "aValue": 2430,
+            "aText": "2,430",
+            "bLabel": "Sep 2026",
+            "bValue": 9,
+            "bText": "9"
+          },
+          "body": {
+            "problem": "Federal turnover numbers mislead in four ways. An agency with incomplete data looks like it kept everyone. People who left in one month show up in later files. Seasonal and temporary jobs end on a schedule and crowd the top of the quit ranking. And in 2025, exit-program departures were mostly coded as resignations, so they read like a wave of quits.",
+            "approach": "I pulled 15 years of OPM separation files and September headcounts through OPM's open API, with a pull that can stop and resume and tracks every file version. A coverage check compares each agency's monthly report with its own previous year and holds failing years out of the ranking. Rates are counted by the month a person left, for all staff and for permanent staff on regular schedules, with exit-program departures split out.",
+            "hers": "Solo project on public data. I designed the question, the checks and the data contract, and built the pull, the SQL tables and the dashboard.",
+            "result": "Seventeen agency-months since Jul 2011 fail the coverage check, including the Army and Air Force in Aug and Sep 2026. OPM flags Department of War data for that month as affected by a processing change. Commerce, Interior and Agriculture are in the top five for raw quit rates nearly every year, and none of them reaches the top five once seasonal and temporary jobs are left out. Among permanent staff, Veterans Affairs and the Army are in the top five in all 13 years from FY2012 to FY2024, before the 2025 exit program reshuffled the ranking."
+          },
+          "tools": [
+            "Python",
+            "SQL",
+            "DuckDB",
+            "OPM workforce data",
+            "BLS JOLTS"
+          ],
+          "links": [
+            {
+              "label": "Repo",
+              "url": "https://github.com/lorisca-analytics/federal-attrition-signals",
+              "kind": "github"
+            },
+            {
+              "label": "Dashboard",
+              "url": "https://lorisca-analytics.github.io/federal-attrition-signals/",
+              "kind": "demo"
+            }
+          ],
+          "visual": "https://raw.githubusercontent.com/lorisca-analytics/federal-attrition-signals/main/docs/dashboard-light.png",
+          "visualAlt": "Dashboard showing Army separations reported each month, with the two failing months ringed, and the agency quit ranking",
+          "shot": {
+            "src": "shots/federal-light.png",
+            "dark": "shots/federal-dark.png",
+            "alt": "Line chart of Army separations reported each month since 2012, with the last two months ringed near zero",
+            "caption": "Army separations reported each month. The two ringed months fail my check.",
+            "w": 1302,
+            "h": 540
+          }
+        },
+        {
           "id": "h1b-sponsorship",
           "title": "Which Employers Reliably Sponsor H-1B Business Roles",
-          "hook": "SQL analysis of 3.47M H-1B filings (2020–2023). The business-role wage premium survives on medians, then flips when IT managers are excluded.",
+          "hook": "Business roles pay more on medians. Take out IT managers and the gap flips.",
           "metric": "3.47M filings · 8 queries",
           "visual": "https://raw.githubusercontent.com/lorisca-analytics/h1b-sponsorship-sql-analysis/main/visuals/02-wage-premium-by-year.png",
           "visualAlt": "Wage premium by year, business vs data roles",
@@ -85,211 +321,15 @@
             "bValue": 77,
             "bText": "77",
             "big": "77"
+          },
+          "shot": {
+            "src": "shots/h1b-light.svg",
+            "dark": "shots/h1b-dark.svg",
+            "alt": "Top five steady business-role sponsors by filings: Ernst and Young, Amazon, Deloitte and Touche, Google, Deloitte Consulting",
+            "caption": "Certified business-role filings, 2020 to 2023. Five of the steadiest sponsors.",
+            "w": 1000,
+            "h": 450
           }
-        },
-        {
-          "id": "recruitment-front-door",
-          "repo": "lorisca-analytics/recruitment-front-door",
-          "title": "The recruitment front door",
-          "status": "live",
-          "group": "work",
-          "hook": "Every screened candidate, from every portal, through one door. Then fixed rules decide eligibility on paper, and the interview decides selection.",
-          "metric": "Hiring turnaround about -80%",
-          "trace": {
-            "problem": "Many portals, many shapes, re-typed by hand",
-            "move": "One door, one record per person",
-            "result": "About -80% hiring turnaround"
-          },
-          "body": {
-            "problem": "Each job portal handed screened candidates over in its own export format. Recruiters re-typed each one into trackers, the same person could show up twice, and eligibility was judged by reading CVs.",
-            "approach": "Recruiters sent every screened candidate the same form link. Repeat registrations were caught by email, WhatsApp number, or name plus birth date. Fixed rules settled eligibility on paper, and each eligible candidate got a one-page case file for the interview.",
-            "hers": "I designed and ran this system at a bank in Indonesia. This repo is a rewrite from scratch with synthetic data.",
-            "result": "Hiring turnaround dropped about 80% and admin work about 60%, with 10,000+ CVs a year coming through the one door."
-          },
-          "tools": [
-            "Google Sheets",
-            "Apps Script",
-            "TypeScript",
-            "Jest"
-          ],
-          "links": [
-            {
-              "label": "Repo",
-              "url": "https://github.com/lorisca-analytics/recruitment-front-door",
-              "kind": "github"
-            }
-          ],
-          "visual": "https://raw.githubusercontent.com/lorisca-analytics/recruitment-front-door/main/docs/candidate-card.png",
-          "visualAlt": "Sample one-page candidate card with the decision trail and probe points"
-        },
-        {
-          "id": "federal-attrition-signals",
-          "repo": "lorisca-analytics/federal-attrition-signals",
-          "title": "Who leaves federal agencies first",
-          "status": "live",
-          "group": "work",
-          "year": "2026",
-          "hook": "OPM's raw files showed the Army reporting 9 departures in September 2026, against a usual month of about 1,860. OPM flags Department of War data for that month as affected by a processing change. I check coverage and split out seasonal jobs before ranking anything, then show which agencies lose permanent staff year after year.",
-          "metric": "Army: 9 separations reported in Sep 2026, against a usual month of about 1,860",
-          "trace": {
-            "problem": "Missing data and seasonal jobs skew the ranking",
-            "move": "Coverage check, permanent staff ranked apart",
-            "result": "VA and the Army top five in permanent-staff quits, FY2012 to FY2024"
-          },
-          "cardVisual": {
-            "kind": "bars",
-            "label": "Army separations in OPM's September file",
-            "aLabel": "Sep 2024",
-            "aValue": 2430,
-            "aText": "2,430",
-            "bLabel": "Sep 2026",
-            "bValue": 9,
-            "bText": "9"
-          },
-          "body": {
-            "problem": "Federal turnover numbers mislead in four ways. An agency with incomplete data looks like it kept everyone. People who left in one month show up in later files. Seasonal and temporary jobs end on a schedule and crowd the top of the quit ranking. And in 2025, exit-program departures were mostly coded as resignations, so they read like a wave of quits.",
-            "approach": "I pulled 15 years of OPM separation files and September headcounts through OPM's open API, with a pull that can stop and resume and tracks every file version. A coverage check compares each agency's monthly report with its own previous year and holds failing years out of the ranking. Rates are counted by the month a person left, for all staff and for permanent staff on regular schedules, with exit-program departures split out.",
-            "hers": "Solo project on public data. I designed the question, the checks and the data contract, and built the pull, the SQL tables and the dashboard.",
-            "result": "Seventeen agency-months since Jul 2011 fail the coverage check, including the Army and Air Force in Aug and Sep 2026. Commerce, Interior and Agriculture are in the top five for raw quit rates nearly every year, and none of them reaches the top five once seasonal and temporary jobs are left out. Among permanent staff, Veterans Affairs and the Army are in the top five in all 13 years from FY2012 to FY2024, before the 2025 exit program reshuffled the ranking."
-          },
-          "tools": [
-            "Python",
-            "SQL",
-            "DuckDB",
-            "OPM workforce data",
-            "BLS JOLTS"
-          ],
-          "links": [
-            {
-              "label": "Repo",
-              "url": "https://github.com/lorisca-analytics/federal-attrition-signals",
-              "kind": "github"
-            },
-            {
-              "label": "Dashboard",
-              "url": "https://lorisca-analytics.github.io/federal-attrition-signals/",
-              "kind": "demo"
-            }
-          ],
-          "visual": "https://raw.githubusercontent.com/lorisca-analytics/federal-attrition-signals/main/docs/dashboard-light.png",
-          "visualAlt": "Dashboard showing Army separations reported each month, with the two failing months ringed, and the agency quit ranking"
-        },
-        {
-          "id": "people-analytics-r",
-          "repo": "lorisca-analytics/people-analytics-r",
-          "title": "HR analytics in R: why accidents rose at every site",
-          "status": "live",
-          "group": "work",
-          "year": "2026",
-          "hook": "An HR analytics case on employee data from a 1,470-person company. The quick read said fund an engagement program at the one site where disengagement jumped. I checked it first. Holding each site's disengagement at its 2016 level, the 2017 accident rate barely moves, and almost all the extra accidents were mild. So I'd check how incidents get reported before spending on engagement. The same check on recruiting data showed channels can't be ranked until hire source is tracked.",
-          "metric": "HR analytics · 1,470 employees · R",
-          "trace": {
-            "problem": "The obvious HR answer points at the wrong fix",
-            "move": "Paired tests and a what-if breakdown before any ranking",
-            "result": "Check incident reporting first, and track hire source before ranking channels"
-          },
-          "cardVisual": {
-            "kind": "bars",
-            "label": "Mild accidents, 2016 and 2017",
-            "aLabel": "2016",
-            "aValue": 87,
-            "aText": "87",
-            "bLabel": "2017",
-            "bValue": 136,
-            "bText": "136"
-          },
-          "body": {
-            "problem": "Accidents rose companywide in a year. Southfield had the biggest rise, and it is the only site where disengagement went up noticeably, so the quick read says fund an engagement program there. On recruiting, the best \"channel\" by quota attainment turns out to be the 46% of hires with no source recorded.",
-            "approach": "I treated the accident data as the same 1,470 people measured twice, with paired tests and errors grouped by employee. I recomputed 2017 with each site's 2016 disengagement to see how much of the rise it explains, and split accidents by type. On recruiting, I compared untracked hires with tracked ones before comparing channels.",
-            "hers": "Solo project on a synthetic HR dataset. I chose which questions to lead with, the checks and the framing, and wrote the R code, tests and write-up.",
-            "result": "Disengagement explains about 3% of the companywide rise. Accidents rose at all four sites and among engaged staff, and 49 of the 52 extra accidents were mild, while moderate and severe ones didn't rise detectably (38 to 41). Untracked hires leave at 13% against 28%, and once they are set aside the four channels can't be told apart."
-          },
-          "calls": [
-            "Paired tests, because the same 1,470 people appear in both years.",
-            "Kept untracked hires as their own group instead of dropping them.",
-            "Used the usual top-rating line without tuning it, and showed every other cutoff next to it."
-          ],
-          "tools": [
-            "R",
-            "dplyr",
-            "ggplot2",
-            "sandwich",
-            "testthat"
-          ],
-          "links": [
-            {
-              "label": "Repo",
-              "url": "https://github.com/lorisca-analytics/people-analytics-r",
-              "kind": "github"
-            },
-            {
-              "label": "Certificate: HR Analytics in R (DataCamp)",
-              "url": "https://www.datacamp.com/statement-of-accomplishment/course/0f0a451a6bb3359417b6edd76cd0318f2368d2e9",
-              "kind": "other",
-              "front": true
-            }
-          ],
-          "visual": "https://raw.githubusercontent.com/lorisca-analytics/people-analytics-r/main/figures/1-accidents-by-site.png",
-          "visualAlt": "Accident rate by site in 2016 and 2017, with a what-if marker for 2017 sitting almost on top of the actual rate",
-          "diagram": "https://raw.githubusercontent.com/lorisca-analytics/people-analytics-r/main/figures/3-attrition-by-source.png",
-          "diagramAlt": "Attrition by recruiting source, with hires who have no recorded source far below every tracked channel"
-        },
-        {
-          "id": "sales-attrition-evidence-layer",
-          "repo": "lorisca-analytics/sales-attrition-evidence-layer",
-          "title": "Attrition was a promotion problem",
-          "status": "live",
-          "group": "work",
-          "year": "2024",
-          "hook": "Field sales kept losing people after I fixed hiring. I joined intake, exit interview, performance and training records and traced the exits to team leaders promoted for their sales numbers alone. This repo rebuilds that view on synthetic data.",
-          "metric": "I cut department turnover about 15% (2023) and 17% (2024)",
-          "trace": {
-            "problem": "I fixed hiring, and people kept leaving",
-            "move": "One joined view, exits tied to each team leader's promotion route",
-            "result": "I tightened hiring criteria, and Training reworked promotion assessment"
-          },
-          "cardVisual": {
-            "kind": "bars",
-            "label": "Exits per 100 sellers a year, synthetic data, after controls",
-            "aLabel": "Leader promoted as top seller",
-            "aValue": 76.5,
-            "aText": "76.5",
-            "bLabel": "Leader was an average seller",
-            "bValue": 53.1,
-            "bText": "53.1"
-          },
-          "body": {
-            "problem": "The field sales team had the highest turnover in a sales force where turnover was high everywhere. Leadership saw a hiring problem. I fixed hiring first, and people kept leaving. No record said who reported to whom or who had been promoted, and the exit form doesn't name the leader.",
-            "approach": "At the bank I joined the records HR kept apart and compared exits under team leaders promoted for their own sales numbers with exits under leaders who had been average sellers. This repo rebuilds that view on synthetic records. It links sellers to leaders through the team's center code, reads each leader's promotion from their job-title history, holds branch, tenure, team size and month still, and checks the method on 20 datasets with no effect built in.",
-            "hers": "I built the evidence and made the case to leadership, and my direct manager carried it upward. Training owned the changes to manager training and curriculum.",
-            "result": "Teams under leaders promoted as top sellers lost people faster than teams under leaders who had been average sellers with good people skills. I tightened hiring criteria, and Training reworked promotion assessment and manager training. I cut department turnover about 15% (2023) and 17% (2024)."
-          },
-          "calls": [
-            "Linked sellers to leaders through the team's center code, because no record says who reports to whom.",
-            "Held branch still, because busy branches promote top sellers more often and lose more people anyway.",
-            "Ran the method on 20 datasets with no effect built in, after a single run missed zero."
-          ],
-          "tools": [
-            "Python",
-            "pandas",
-            "statsmodels",
-            "Data contract",
-            "Synthetic data"
-          ],
-          "links": [
-            {
-              "label": "Repo",
-              "url": "https://github.com/lorisca-analytics/sales-attrition-evidence-layer",
-              "kind": "github"
-            },
-            {
-              "label": "Dashboard",
-              "url": "https://lorisca-analytics.github.io/sales-attrition-evidence-layer/",
-              "kind": "demo"
-            }
-          ],
-          "visual": "https://raw.githubusercontent.com/lorisca-analytics/sales-attrition-evidence-layer/main/docs/dashboard-light.png",
-          "visualAlt": "Dashboard showing exits per 100 sellers by region and by how the team leader was promoted, raw and after controls"
         }
       ],
       "pipeline": [
@@ -301,12 +341,77 @@
     {
       "id": "models",
       "name": "Analytics & Models",
-      "blurb": "SQL, machine learning, and BI built to support one decision, with limits stated.",
+      "blurb": "SQL, Python and BI built to support one decision, with limits stated.",
       "projects": [
+        {
+          "id": "superstore-discount-ceiling",
+          "title": "Where Should We Spend the Next Ad Dollar?",
+          "hook": "Tables is the #4 seller and loses $17,725. The dashboard lets the room test where the money should go instead.",
+          "metric": "9,994 order lines · 20% discount ceiling",
+          "status": "live",
+          "links": [
+            {
+              "label": "Repo",
+              "url": "https://github.com/lorisca-analytics/superstore-discount-ceiling",
+              "kind": "github"
+            },
+            {
+              "label": "Interactive dashboard",
+              "url": "https://lorisca-analytics.github.io/superstore-discount-ceiling/dashboard/",
+              "kind": "demo"
+            },
+            {
+              "label": "Tableau Public",
+              "url": "https://public.tableau.com/app/profile/lorisca.cessia.tuuk/viz/A1_EXTRACT_v3/Story1",
+              "kind": "demo"
+            }
+          ],
+          "body": {
+            "problem": "Budget follows sales volume. Phones sells $330K, Chairs $328K, Tables is #4. So the money goes to the biggest sellers, including one that loses $17,725.",
+            "approach": "Four linked views: sales bar, sales-vs-profit scatter, discount ladder, state map. A five-point Tableau Story walks the argument from what sells to Fund / Fix / Stop.",
+            "result": "Fund Paper, Copiers, Accessories, Labels, Envelopes. Fix pricing first on Binders, Storage, Chairs. Stop funding Tables, Bookcases, Machines, Supplies. Capping discounts at 20% lifts profit 47% on its own."
+          },
+          "calls": [
+            "No discount level above 20% makes money: at or below 20% the business earns +$422K, above 20% it loses −$135K. The states confirm it independently: average discount and margin correlate at r = −0.98."
+          ],
+          "visual": "https://raw.githubusercontent.com/lorisca-analytics/superstore-discount-ceiling/main/assets/dashboard.png",
+          "visualAlt": "Where Should We Spend the Next Ad Dollar?: cover visual",
+          "tools": [
+            "Tableau"
+          ],
+          "reviewNotes": {
+            "notes": [],
+            "missing": []
+          },
+          "context": "9,994 order lines, 17 sub-categories, 49 states, 2016–2019.",
+          "trace": {
+            "problem": "Budget follows sales volume",
+            "move": "Four linked views and a Tableau Story",
+            "result": "Capping discounts at 20% lifts profit 47%"
+          },
+          "cardVisual": {
+            "kind": "swing",
+            "label": "Profit by discount level",
+            "aLabel": "Above 20%",
+            "aValue": -135,
+            "aText": "−$135K",
+            "bLabel": "20% or less",
+            "bValue": 422,
+            "bText": "+$422K",
+            "big": "+47%"
+          },
+          "shot": {
+            "src": "shots/superstore.png",
+            "alt": "Profit by discount level: positive at 20 percent or less, negative at every level above",
+            "caption": "Story point 3 of 5 in the dashboard.",
+            "w": 1665,
+            "h": 1097
+          }
+        },
         {
           "id": "massachusetts-h1b-analysis",
           "title": "Massachusetts H-1B Analysis",
-          "hook": "Reading the Massachusetts labor market through five years of public H-1B filing data: which employers sponsor repeatedly, and do business roles pay as well as analytics roles?",
+          "hook": "I caught 2,583 IT managers inflating the business median, then re-ran five years of public filings without them.",
           "metric": "13,672 vs 14,035 filings · $105k vs $104k medians",
           "visual": "https://raw.githubusercontent.com/lorisca-analytics/massachusetts-h1b-analysis/main/visuals/pay-comparison.png",
           "visualAlt": "Median pay: business roles vs data-and-analytics roles",
@@ -399,64 +504,6 @@
             "bText": "$105,000",
             "big": "Same pay"
           }
-        },
-        {
-          "id": "superstore-discount-ceiling",
-          "title": "Where Should We Spend the Next Ad Dollar?",
-          "hook": "A marketing analytics lead has an ad budget and a room full of managers who read the business through sales volume. This dashboard makes the case for spending it elsewhere, and lets the room test the recommendation live.",
-          "metric": "9,994 order lines · 20% discount ceiling",
-          "status": "live",
-          "links": [
-            {
-              "label": "Repo",
-              "url": "https://github.com/lorisca-analytics/superstore-discount-ceiling",
-              "kind": "github"
-            },
-            {
-              "label": "Tableau Public",
-              "url": "https://public.tableau.com/app/profile/lorisca.cessia.tuuk/viz/A1_EXTRACT_v3/Story1",
-              "kind": "demo"
-            },
-            {
-              "label": "Interactive dashboard",
-              "url": "https://lorisca-analytics.github.io/superstore-discount-ceiling/dashboard/",
-              "kind": "demo"
-            }
-          ],
-          "body": {
-            "problem": "Budget follows sales volume. Phones sells $330K, Chairs $328K, Tables is #4. So the money goes to the biggest sellers, including one that loses $17,725.",
-            "approach": "Four linked views: sales bar, sales-vs-profit scatter, discount ladder, state map. A five-point Tableau Story walks the argument from what sells to Fund / Fix / Stop.",
-            "result": "Fund Paper, Copiers, Accessories, Labels, Envelopes. Fix pricing first on Binders, Storage, Chairs. Stop funding Tables, Bookcases, Machines, Supplies. Capping discounts at 20% lifts profit 47% on its own."
-          },
-          "calls": [
-            "No discount level above 20% makes money: at or below 20% the business earns +$422K, above 20% it loses −$135K. The states confirm it independently: average discount and margin correlate at r = −0.98."
-          ],
-          "visual": "https://raw.githubusercontent.com/lorisca-analytics/superstore-discount-ceiling/main/assets/dashboard.png",
-          "visualAlt": "Where Should We Spend the Next Ad Dollar?: cover visual",
-          "tools": [
-            "Tableau"
-          ],
-          "reviewNotes": {
-            "notes": [],
-            "missing": []
-          },
-          "context": "9,994 order lines, 17 sub-categories, 49 states, 2016–2019.",
-          "trace": {
-            "problem": "Budget follows sales volume",
-            "move": "Four linked views and a Tableau Story",
-            "result": "Capping discounts at 20% lifts profit 47%"
-          },
-          "cardVisual": {
-            "kind": "swing",
-            "label": "Profit by discount level",
-            "aLabel": "Above 20%",
-            "aValue": -135,
-            "aText": "−$135K",
-            "bLabel": "20% or less",
-            "bValue": 422,
-            "bText": "+$422K",
-            "big": "+47%"
-          }
         }
       ],
       "pipeline": [
@@ -483,12 +530,12 @@
     {
       "id": "strategy-ops",
       "name": "Strategy & Operations",
-      "blurb": "Business cases, pricing, and delivery: the numbers behind the story.",
+      "blurb": "Pricing, launches and turnarounds.",
       "projects": [
         {
           "id": "delivery-economics-dashboard",
           "title": "Delivery Economics",
-          "hook": "A white-glove delivery operation losing $1,156 on 13 orders. I rebuilt the whole case from 171 raw order lines: the cost model, the 7-day operating schedule, and the operating system that runs the day.",
+          "hook": "Thirteen orders lost $1,156. I rebuilt the case from 171 raw order lines.",
           "metric": "171 order lines · 7-day schedule",
           "status": "live",
           "links": [
@@ -498,13 +545,13 @@
               "kind": "github"
             },
             {
-              "label": "Presentation",
-              "url": "https://lorisca-analytics.github.io/delivery-economics-dashboard/",
+              "label": "Dashboard",
+              "url": "https://lorisca-analytics.github.io/delivery-economics-dashboard/dashboard.html",
               "kind": "demo"
             },
             {
-              "label": "Dashboard",
-              "url": "https://lorisca-analytics.github.io/delivery-economics-dashboard/dashboard.html",
+              "label": "Presentation",
+              "url": "https://lorisca-analytics.github.io/delivery-economics-dashboard/",
               "kind": "demo"
             },
             {
@@ -531,7 +578,7 @@
           "trace": {
             "problem": "$399 flat rate for 276 or 3,970 cu ft",
             "move": "Cost model and a 7-day schedule",
-            "result": "A $1,156 loss flips to a $508 profit"
+            "result": "Volume pricing and a bigger truck turn it into a $508 profit"
           },
           "cardVisual": {
             "kind": "swing",
@@ -543,12 +590,19 @@
             "bValue": 508,
             "bText": "+$508",
             "big": "+$508"
+          },
+          "shot": {
+            "src": "shots/delivery.png",
+            "alt": "Pricing table comparing the current flat fee with the proposed volume-based price for each customer",
+            "caption": "Current flat fee against volume pricing, by customer.",
+            "w": 1676,
+            "h": 883
           }
         },
         {
           "id": "bike-venture-turnaround",
           "title": "The Bounce-Back",
-          "hook": "A marketing performance audit that pulled a team out of a Q3 collapse and back to profitability by Q6.",
+          "hook": "I audited a simulated bike company's marketing after its Q3 collapse. It was profitable by Q6.",
           "metric": "6 quarters · −$360K to +$703K",
           "status": "live",
           "links": [
@@ -568,16 +622,16 @@
             "One honest complication: Q5 shows a -$717K loss. That's not a relapse. It's a deliberate $860K R&D investment while revenue kept climbing.",
             "The turnaround is a profit story inside a share-loss market, which is the more interesting finding and the one a hiring manager can actually interrogate."
           ],
-          "visual": "https://raw.githubusercontent.com/lorisca-analytics/bike-venture-turnaround/main/charts/chart1_profit_turnaround.png",
+          "visual": "https://lorisca-analytics.github.io/shots/bike-light.svg",
           "visualAlt": "Operating profit by quarter",
           "reviewNotes": {
             "notes": [],
             "missing": []
           },
           "trace": {
-            "problem": "−$360K operating profit in Q3",
-            "move": "Diagnostic audit of every marketing dimension",
-            "result": "+$703K operating profit in Q6"
+            "problem": "Zero paid search and 78% of orders unfulfilled in Q3",
+            "move": "Audited every marketing dimension against the market",
+            "result": "−$360K in Q3 to +$703K in Q6"
           },
           "cardVisual": {
             "kind": "swing",
@@ -589,6 +643,14 @@
             "bValue": 703,
             "bText": "+$703K",
             "big": "+$703K"
+          },
+          "shot": {
+            "src": "shots/bike-light.svg",
+            "dark": "shots/bike-dark.svg",
+            "alt": "Operating profit by quarter: minus 286, minus 113, minus 360, minus 20, minus 717, then plus 703 thousand dollars",
+            "caption": "Operating profit by quarter.",
+            "w": 1000,
+            "h": 570
           }
         },
         {
@@ -597,11 +659,11 @@
           "status": "live",
           "group": "mba",
           "year": "2026",
-          "hook": "The board wanted AI everywhere. The people most exposed to it were the ones who held the community together, so I designed who owns each warning and where AI may act.",
+          "hook": "The board wanted AI everywhere. The people most exposed to it were the ones who held the community together.",
           "metric": "11 days from warning to reorder in the case. Hours once the signal has an owner (demo on made-up data).",
           "trace": {
             "problem": "A warning sat 11 days with no owner",
-            "move": "One owner and two clocks per signal, AI drafts and people decide",
+            "move": "One owner and two clocks per signal. AI drafts, people decide",
             "result": "A tested demo and a plan for which work AI takes"
           },
           "links": [
@@ -638,7 +700,15 @@
             "Turned down a $2.8M vendor engine whose contract let it train on customer data for other clients.",
             "Chose private repair with the community before any public statement after an AI voice-cloning incident.",
             "Argued against a blanket ban on customer-facing AI, because the sizing tool was already worse for plus sizes and had no owner."
-          ]
+          ],
+          "shot": {
+            "src": "shots/relay-light.png",
+            "dark": "shots/relay-dark.png",
+            "alt": "Demo chart: daily demand rises past stock on hand in December, with the first warning marked days before stock runs out",
+            "caption": "One product line through December, in the demo. Made-up data.",
+            "w": 1600,
+            "h": 707
+          }
         },
         {
           "id": "hardware-launch-complexity",
@@ -647,12 +717,12 @@
           "status": "live",
           "group": "work",
           "year": "2026",
-          "hook": "A mask startup planned a five-city launch in 164 days across three companies. I scored the plan and rebuilt its critical path. The biggest risk was a deal no one governed.",
+          "hook": "I scored a five-city launch plan and rebuilt its critical path. The biggest risk was a deal no one governed.",
           "metric": "25 dimensions · 3.48 of 4",
           "trace": {
             "problem": "Three companies, one launch date, no one who could settle a dispute",
             "move": "Complexity scoring and a critical-path rebuild",
-            "result": "A three-party charter and a pilot gate before the next cities open"
+            "result": "I proposed a three-party charter and a pilot gate"
           },
           "cardVisual": {
             "kind": "bars",
@@ -687,7 +757,15 @@
               "url": "https://github.com/lorisca-analytics/hardware-launch-complexity",
               "kind": "github"
             }
-          ]
+          ],
+          "shot": {
+            "src": "shots/hardware-light.svg",
+            "dark": "shots/hardware-dark.svg",
+            "alt": "Launch schedule: the critical chain ends on Day 134, then 30 days with no task before launch on Day 164",
+            "caption": "The critical path I rebuilt. Certifications run beside it.",
+            "w": 1000,
+            "h": 490
+          }
         }
       ],
       "pipeline": [
@@ -714,7 +792,7 @@
     {
       "id": "consulting",
       "name": "Consulting",
-      "blurb": "Live-client engagements with real stakeholders and real constraints. Team-based consulting work with deliverables, distinct from solo analyses.",
+      "blurb": "Team work for live clients.",
       "projects": [
         {
           "id": "gig-worker-referral-platform",
@@ -766,6 +844,14 @@
             "bValue": 100,
             "bText": "About $100",
             "big": "About $100"
+          },
+          "shot": {
+            "src": "shots/gig-check.png",
+            "full": "https://raw.githubusercontent.com/lorisca-analytics/gig-worker-referral-platform/main/assets/screenshots/08-income-verification.png",
+            "alt": "Prototype screen: a gig worker's side income marked verified against deposit data, and progress to the referral reward",
+            "caption": "The bank's check on one referral, in the prototype. Demo data.",
+            "w": 500,
+            "h": 408
           }
         }
       ],
